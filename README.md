@@ -2,7 +2,7 @@
 
 > **Showcase Repository:** This repository serves as an architectural showcase. To comply with EPITA's anti-plagiarism rules, the full raw source code is kept private, but core architectural concepts, engine design, and concurrent patterns are documented below.
 
-## 📖 Project Context
+## Project Context
 
 **Creeps** is a real-time strategy (RTS) AI project focusing on interacting with a game server via a REST API. The challenge lies in managing multiple units (Citizens, Turrets, Bomber Bots) simultaneously in a persistent world, handling network latency and strict server-side cooldowns while pursuing complex game achievements.
 
@@ -11,7 +11,7 @@
 * **Network Reliability:** Implementing a non-blocking polling mechanism to synchronize unit actions with server-side reports.
 * **Autonomous Decision-Making:** Developing agents capable of scanning the map and prioritizing resource gathering (Wood, Rock, Food) using the `Cartographer`.
 
-## 🏗️ Architectural Overview
+## Architectural Overview
 
 The application is built around a non-blocking engine designed to handle network latency and swarm management seamlessly.
 
@@ -21,7 +21,7 @@ The engine treats each unit as an independent agent. Each unit receives its own 
 ### 2. Goal-Oriented Intelligence
 Instead of a single monolithic loop, the AI dispatches units toward specific tasks. For instance, one agent can focus on gathering wood while another expands the territory by building roads to stay protected from the server's garbage collector (Hector).
 
-## 🚀 Technical Highlights & Snippets
+## Technical Highlights & Snippets
 
 ### Non-blocking Polling Logic
 To respect server constraints, the networking layer manages HTTP requests and report tracking asynchronously. The `command` method handles the lifecycle of an action: sending the request and polling for the final report with a managed delay:
@@ -66,7 +66,7 @@ CompletableFuture<Void> agent2 = CompletableFuture.runAsync(() -> {
 CompletableFuture.allOf(agent1, agent2).join();
 ```
 
-## 🎯 Demonstration
+## Demonstration
 
 * **Server Activity:** Real-time terminal logs showing concurrent units fetching reports and executing orders in parallel.
 ![Terminal Activity](img/terminal_demo.gif)
@@ -74,14 +74,14 @@ CompletableFuture.allOf(agent1, agent2).join();
 * **Game Visualizer:** Autonomous citizens gathering resources and building infrastructure to expand territory.
 ![Game Visualizer](img/web_viewer_demo.gif)
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Language:** Java 21
 * **Concurrency:** CompletableFuture API
 * **Networking:** Unirest & Jackson for JSON REST interaction
 * **Build System:** Maven
 
-## 👤 Developer
+## Developer
 
 **Jessim Ziani** - Engineering Student at EPITA.
 
